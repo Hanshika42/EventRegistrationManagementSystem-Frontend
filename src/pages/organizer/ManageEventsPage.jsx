@@ -31,11 +31,16 @@ export default function ManageEventsPage() {
     const fetchEvents = async () => {
         setLoading(true);
         setError("");
+
         try {
             const response = await api.get("/api/events");
             setEvents(Array.isArray(response.data) ? response.data : []);
         } catch (err) {
-            setError(err.response?.data?.message || err.response?.data?.error || "Unable to load events.");
+            setError(
+                err.response?.data?.message ||
+                err.response?.data?.error ||
+                "Unable to load events."
+            );
         } finally {
             setLoading(false);
         }
@@ -43,10 +48,8 @@ export default function ManageEventsPage() {
 
     useEffect(() => {
         Promise.resolve().then(() => fetchEvents());
-        // Initial load only; manual refresh uses fetchEvents directly.
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
-
 
     const openCreate = () => {
         setEditingId(null);
@@ -54,30 +57,40 @@ export default function ManageEventsPage() {
         setError("");
         setMessage("");
         setShowForm(true);
+
         if (!location.pathname.endsWith("/create")) {
             navigate("/organizer/events/create");
         }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     const openEdit = (event) => {
         setEditingId(event.id);
+
         setForm({
             title: event.title || "",
             description: event.description || "",
             location: event.location || "",
-            eventDate: event.eventDate ? String(event.eventDate).slice(0, 16) : "",
+            eventDate: event.eventDate
+                ? String(event.eventDate).slice(0, 16)
+                : "",
             maxCapacity: String(event.maxCapacity ?? 50)
         });
+
         setError("");
         setMessage("");
         setShowForm(true);
-        navigate("/organizer/events");
+
+        // Stay on the current Manage Events route.
+        window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     const closeForm = () => {
         setShowForm(false);
         setEditingId(null);
         setForm(emptyForm);
+
         if (location.pathname.endsWith("/create")) {
             navigate("/organizer/events");
         }
@@ -85,7 +98,11 @@ export default function ManageEventsPage() {
 
     const handleChange = (event) => {
         const { name, value } = event.target;
-        setForm(previous => ({ ...previous, [name]: value }));
+
+        setForm(previous => ({
+            ...previous,
+            [name]: value
+        }));
     };
 
     const handleSubmit = async (event) => {
@@ -103,7 +120,10 @@ export default function ManageEventsPage() {
             return;
         }
 
-        if (!Number.isInteger(Number(form.maxCapacity)) || Number(form.maxCapacity) < 1) {
+        if (
+            !Number.isInteger(Number(form.maxCapacity)) ||
+            Number(form.maxCapacity) < 1
+        ) {
             setError("Maximum capacity must be a whole number greater than zero.");
             return;
         }
@@ -117,6 +137,7 @@ export default function ManageEventsPage() {
         };
 
         setSaving(true);
+
         try {
             if (editingId !== null) {
                 await api.put(`/api/events/${editingId}`, payload);
@@ -129,12 +150,18 @@ export default function ManageEventsPage() {
             setShowForm(false);
             setEditingId(null);
             setForm(emptyForm);
+
             if (location.pathname.endsWith("/create")) {
                 navigate("/organizer/events");
             }
+
             await fetchEvents();
         } catch (err) {
-            setError(err.response?.data?.message || err.response?.data?.error || "Unable to save event.");
+            setError(
+                err.response?.data?.message ||
+                err.response?.data?.error ||
+                "Unable to save event."
+            );
         } finally {
             setSaving(false);
         }
@@ -144,11 +171,13 @@ export default function ManageEventsPage() {
         const confirmed = window.confirm(
             `Delete "${event.title}"? This action cannot be undone.`
         );
+
         if (!confirmed) return;
 
         setDeletingId(event.id);
         setError("");
         setMessage("");
+
         try {
             await api.delete(`/api/events/${event.id}`);
             setMessage("Event deleted successfully.");
@@ -172,7 +201,8 @@ export default function ManageEventsPage() {
                     <h2>Manage events</h2>
                     <p>Create and maintain your events.</p>
                 </div>
-                <button className="primary-button" onClick={openCreate}>
+
+                <button type="button" className="primary-button" onClick={openCreate}>
                     <Plus size={17} /> Create event
                 </button>
             </div>
@@ -184,10 +214,21 @@ export default function ManageEventsPage() {
                 <div className="event-form-panel">
                     <div className="event-form-heading">
                         <div>
-                            <span className="welcome-tag">{editingId !== null ? "UPDATE EVENT" : "NEW EVENT"}</span>
-                            <h3>{editingId !== null ? "Edit event" : "Create an event"}</h3>
+                            <span className="welcome-tag">
+                                {editingId !== null ? "UPDATE EVENT" : "NEW EVENT"}
+                            </span>
+
+                            <h3>
+                                {editingId !== null ? "Edit event" : "Create an event"}
+                            </h3>
                         </div>
-                        <button type="button" className="icon-button" onClick={closeForm} aria-label="Close form">
+
+                        <button
+                            type="button"
+                            className="icon-button"
+                            onClick={closeForm}
+                            aria-label="Close form"
+                        >
                             <X size={20} />
                         </button>
                     </div>
@@ -195,38 +236,83 @@ export default function ManageEventsPage() {
                     <form className="event-form" onSubmit={handleSubmit}>
                         <label>
                             Event title *
-                            <input name="title" value={form.title} onChange={handleChange}
-                                placeholder="Enter event title" maxLength={150} required />
+                            <input
+                                name="title"
+                                value={form.title}
+                                onChange={handleChange}
+                                placeholder="Enter event title"
+                                maxLength={150}
+                                required
+                            />
                         </label>
 
                         <label>
                             Description
-                            <textarea name="description" value={form.description} onChange={handleChange}
-                                placeholder="Describe your event" rows={4} />
+                            <textarea
+                                name="description"
+                                value={form.description}
+                                onChange={handleChange}
+                                placeholder="Describe your event"
+                                rows={4}
+                            />
                         </label>
 
                         <div className="event-form-grid">
                             <label>
                                 Location *
-                                <input name="location" value={form.location} onChange={handleChange}
-                                    placeholder="Event venue" required />
+                                <input
+                                    name="location"
+                                    value={form.location}
+                                    onChange={handleChange}
+                                    placeholder="Event venue"
+                                    required
+                                />
                             </label>
+
                             <label>
                                 Event date and time *
-                                <input type="datetime-local" name="eventDate" value={form.eventDate}
-                                    onChange={handleChange} required />
+                                <input
+                                    type="datetime-local"
+                                    name="eventDate"
+                                    value={form.eventDate}
+                                    onChange={handleChange}
+                                    required
+                                />
                             </label>
+
                             <label>
                                 Maximum capacity *
-                                <input type="number" name="maxCapacity" min="1" step="1"
-                                    value={form.maxCapacity} onChange={handleChange} required />
+                                <input
+                                    type="number"
+                                    name="maxCapacity"
+                                    min="1"
+                                    step="1"
+                                    value={form.maxCapacity}
+                                    onChange={handleChange}
+                                    required
+                                />
                             </label>
                         </div>
 
                         <div className="event-form-actions">
-                            <button type="button" className="outline-button" onClick={closeForm}>Cancel</button>
-                            <button type="submit" className="primary-button" disabled={saving}>
-                                {saving ? "Saving..." : editingId !== null ? "Save changes" : "Create event"}
+                            <button
+                                type="button"
+                                className="outline-button"
+                                onClick={closeForm}
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                type="submit"
+                                className="primary-button"
+                                disabled={saving}
+                            >
+                                {saving
+                                    ? "Saving..."
+                                    : editingId !== null
+                                        ? "Save changes"
+                                        : "Create event"}
                             </button>
                         </div>
                     </form>
@@ -234,42 +320,87 @@ export default function ManageEventsPage() {
             )}
 
             <div className="section-heading organizer-list-heading">
-                <div><h3>Your events</h3><p>{events.length} event(s) found</p></div>
-                <button className="outline-button" onClick={fetchEvents}>
+                <div>
+                    <h3>Your events</h3>
+                    <p>{events.length} event(s) found</p>
+                </div>
+
+                <button
+                    type="button"
+                    className="outline-button"
+                    onClick={fetchEvents}
+                >
                     <RefreshCw size={16} /> Refresh
                 </button>
             </div>
 
             {loading ? (
-                <div className="empty-state"><RefreshCw className="loading-icon" /><p>Loading events...</p></div>
+                <div className="empty-state">
+                    <RefreshCw className="loading-icon" />
+                    <p>Loading events...</p>
+                </div>
             ) : events.length === 0 ? (
                 <div className="empty-state">
                     <CalendarDays size={36} />
                     <h3>No events created yet</h3>
                     <p>Create your first event to start accepting registrations.</p>
-                    <button className="primary-button" onClick={openCreate}><Plus size={16} /> Create event</button>
+
+                    <button
+                        type="button"
+                        className="primary-button"
+                        onClick={openCreate}
+                    >
+                        <Plus size={16} /> Create event
+                    </button>
                 </div>
             ) : (
                 <div className="organizer-event-list">
                     {events.map(event => (
                         <article className="organizer-event-row" key={event.id}>
-                            <div className="registration-icon"><CalendarDays size={22} /></div>
+                            <div className="registration-icon">
+                                <CalendarDays size={22} />
+                            </div>
+
                             <div className="organizer-event-info">
                                 <h3>{event.title}</h3>
-                                <p><MapPin size={14} /> {event.location}</p>
-                                <p><CalendarDays size={14} /> {new Date(event.eventDate).toLocaleString()}</p>
+                                <p>
+                                    <MapPin size={14} /> {event.location}
+                                </p>
+                                <p>
+                                    <CalendarDays size={14} />{" "}
+                                    {new Date(event.eventDate).toLocaleString()}
+                                </p>
                             </div>
+
                             <div className="organizer-event-count">
-                                <strong>{event.registeredCount ?? 0}/{event.maxCapacity}</strong>
-                                <span><Users size={13} /> Registered</span>
-                                <span>{event.remainingCapacity ?? 0} seats left</span>
+                                <strong>
+                                    {event.registeredCount ?? 0}/{event.maxCapacity}
+                                </strong>
+                                <span>
+                                    <Users size={13} /> Registered
+                                </span>
+                                <span>
+                                    {event.remainingCapacity ?? 0} seats left
+                                </span>
                             </div>
+
                             <div className="organizer-row-actions">
-                                <button className="icon-button edit" onClick={() => openEdit(event)} title="Edit event">
+                                <button
+                                    type="button"
+                                    className="icon-button edit"
+                                    onClick={() => openEdit(event)}
+                                    title="Edit event"
+                                >
                                     <Pencil size={17} />
                                 </button>
-                                <button className="icon-button delete" onClick={() => handleDelete(event)}
-                                    disabled={deletingId === event.id} title="Delete event">
+
+                                <button
+                                    type="button"
+                                    className="icon-button delete"
+                                    onClick={() => handleDelete(event)}
+                                    disabled={deletingId === event.id}
+                                    title="Delete event"
+                                >
                                     <Trash2 size={17} />
                                 </button>
                             </div>
@@ -280,6 +411,3 @@ export default function ManageEventsPage() {
         </section>
     );
 }
-
-
-

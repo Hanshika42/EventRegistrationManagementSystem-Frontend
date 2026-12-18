@@ -4,7 +4,11 @@ A responsive web application for managing event registrations, built using React
 
 ## Live Application
 
-https://eventregistrationmanagementsystem.onrender.com
+https://event-registration-management-syste-three.vercel.app
+
+## Backend API
+
+https://eventregistrationmanagementsystem-api.onrender.com
 
 ## Tech Stack
 
@@ -58,29 +62,31 @@ frontend/
 
 ## Installation and Setup
 
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Steps
+
 1. Clone the repository.
-
-2. Navigate to the frontend directory.
-
+2. Navigate to the frontend project directory.
 3. Install dependencies:
 
 ```bash
 npm install
 ```
 
-4. Create a `.env` file and configure the backend URL:
-
-```env
-VITE_API_BASE_URL=https://eventregistrationmanagementsystem-api.onrender.com
-```
-
-5. Start the development server:
+4. Start the development server:
 
 ```bash
 npm run dev
 ```
 
-6. Open the local URL displayed in the terminal.
+5. Open the local URL displayed in the terminal.
+
+The frontend is configured to communicate with the deployed backend API.
 
 ## Production Build
 
@@ -94,7 +100,7 @@ The production-ready files are generated in the `dist/` directory.
 
 The frontend communicates with the Spring Boot REST API using Axios.
 
-Backend URL:
+**Backend URL:**
 
 https://eventregistrationmanagementsystem-api.onrender.com
 
@@ -102,10 +108,11 @@ JWT authentication is used for protected API requests. The authentication token 
 
 ## Deployment
 
-Deployed as a Render Static Site.
+Deployed on Vercel.
 
-- Build command: `npm install && npm run build`
-- Publish directory: `dist`
+- Framework: Vite
+- Build command: `npm run build`
+- Output directory: `dist`
 
 ## Notes
 

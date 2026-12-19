@@ -1,16 +1,18 @@
 # Event Registration Management System – Frontend
 
-A responsive web application for managing event registrations, built using React and Vite. The application provides separate interfaces for users and organizers, with role-based access to event and registration management features.
+A responsive event registration application built using React and Vite, with separate interfaces for users and organizers.
 
-## Live Application
+## Live Deployment
 
-https://event-registration-management-syste-three.vercel.app
+- **Frontend:** https://event-registration-management-syste-three.vercel.app
+- **Backend API:** https://eventregistrationmanagementsystem-api.onrender.com
 
-## Backend API
+## Repositories Involved
 
-https://eventregistrationmanagementsystem-api.onrender.com
+- **Frontend:** https://github.com/Hanshika42/EventRegistrationManagementSystem-Frontend
+- **Backend:** https://github.com/Hanshika42/EventRegistrationManagementSystem_API
 
-## Tech Stack
+## Technology Stack
 
 - React 19
 - Vite
@@ -22,56 +24,48 @@ https://eventregistrationmanagementsystem-api.onrender.com
 
 ## Features
 
-### User
+### USER
 - User registration and login.
-- Browse available events.
-- View event details.
+- Browse available events and view event details.
 - Register for events.
-- View personal registrations.
+- View personal registrations and their status.
 
-### Organizer
-- Organizer login.
-- Organizer dashboard.
-- Create new events.
-- View and manage existing events.
-- Edit event details.
-- View registrations.
-- View registrations for specific events.
+### ORGANIZER
+- Organizer login and dashboard.
+- Create, view, update, and delete events.
+- View registrations for events.
+- Manage event information.
 
-## Project Structure
+## Authentication and Backend Integration
 
-```text
-frontend/
-├── public/
-├── src/
-│   ├── api/
-│   ├── assets/
-│   ├── components/
-│   ├── context/
-│   ├── pages/
-│   │   ├── organizer/
-│   │   └── user/
-│   ├── App.jsx
-│   └── main.jsx
-├── .gitignore
-├── index.html
-├── package.json
-├── package-lock.json
-└── vite.config.js
-```
+- Communicates with the Spring Boot REST API using Axios.
+- Uses JWT authentication for protected requests.
+- Stores the authentication token in local storage.
+- Attaches the JWT to API requests through an Axios interceptor.
+- Uses role-based routing to protect USER and ORGANIZER pages.
+- Public signup creates USER accounts; organizer accounts are provisioned separately.
 
-## Installation and Setup
+## Local Setup
 
 ### Prerequisites
-
 - Node.js
 - npm
 - Git
 
-### Steps
+### Run the application
 
-1. Clone the repository.
-2. Navigate to the frontend project directory.
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Hanshika42/EventRegistrationManagementSystem-Frontend.git
+```
+
+2. Navigate into the project:
+
+```bash
+cd EventRegistrationManagementSystem-Frontend
+```
+
 3. Install dependencies:
 
 ```bash
@@ -84,9 +78,7 @@ npm install
 npm run dev
 ```
 
-5. Open the local URL displayed in the terminal.
-
-The frontend is configured to communicate with the deployed backend API.
+Open the local URL displayed in the terminal.
 
 ## Production Build
 
@@ -94,29 +86,21 @@ The frontend is configured to communicate with the deployed backend API.
 npm run build
 ```
 
-The production-ready files are generated in the `dist/` directory.
+The production files are generated in the `dist/` directory.
 
-## Backend Integration
+To check code quality:
 
-The frontend communicates with the Spring Boot REST API using Axios.
-
-**Backend URL:**
-
-https://eventregistrationmanagementsystem-api.onrender.com
-
-JWT authentication is used for protected API requests. The authentication token is stored in local storage and attached to requests through an Axios interceptor.
+```bash
+npm run lint
+```
 
 ## Deployment
 
-Deployed on Vercel.
+The frontend is deployed on Vercel.
 
-- Framework: Vite
-- Build command: `npm run build`
-- Output directory: `dist`
+- **Framework:** Vite
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
 
-## Notes
+The application communicates with the deployed Spring Boot backend.
 
-- User and organizer interfaces are protected using role-based routing.
-- Public signup creates USER accounts.
-- Organizer functionality requires an organizer account provisioned separately.
-- Environment files containing secrets or private configuration should not be committed to GitHub.

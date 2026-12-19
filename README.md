@@ -36,7 +36,7 @@ https://eventregistrationmanagementsystem-api.onrender.com
 - View and manage existing events.
 - Edit event details.
 - View registrations.
-- Manage event registrations.
+- View registrations for specific events.
 
 ## Project Structure
 
